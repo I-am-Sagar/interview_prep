@@ -1,0 +1,275 @@
+\section{The \textit{Eureka} Moment}
+
+I want you to experience the same \textit{eureka} moment. For that, you'll first have to look at three problems. 
+
+\begin{example}
+   Imagine a classroom with $n \times m$ seats. Each student can swap their seat with their direct neighbour (left, right, front, back, not diagonally). Given input $\mathbf{n}$ and $\mathbf{m}$, is it possible for all students to swap their position with someone else? In other words, no student should be in their starting position.
+\end{example}
+
+For $n = m = 4$, the possible swapping arrangement can be as follows. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.3\textwidth]{./content/01_basic_ideas/sections/figs/ADASCOOL.png}
+    \caption{Possible Swapping Arrangement}
+    \label{fig:stu_swap}
+\end{figure}
+
+So, for this case, the answer is \texttt{YES}. \textit{How to find the answer for generalized values of $m$ and $n$}? 
+
+\begin{solution}
+Since we don't have any knowledge of problem solving or any kind of specialised tools yet, what's the most logical and natural way to solve this problem? Let's try for all possible values of $m$ and $n$, and hope we find something interesting. This technique might look naive, but trust me, it is very powerful! In fact, I want to give this strategy a name: \textbf{\textit{find the pattern}}. In this technique, 
+\begin{itemize} 
+    \item we will start with the smallest values of variables and manually figure out the answers
+    \item we will see if there is any evident pattern between the answers and the input
+    \item if we find anything, we will try to reason, i.e., \textit{why are we seeing whatever we are seeing}
+\end{itemize} 
+
+And once you know \textit{why} of something, you have technically solved the problem. Let's \textit{\textbf{find the pattern}}. 
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{cccc}
+\toprule
+$m$ & $n$ & Total students $= m \times n$ & All swap possible? \\
+\midrule
+1 & 1 & 1  & NO  \\
+1 & 2 & 2  & YES \\
+2 & 1 & 2  & YES \\
+2 & 2 & 4  & YES \\
+1 & 3 & 3  & NO  \\
+3 & 1 & 3  & NO  \\
+3 & 2 & 6  & YES \\
+2 & 3 & 6  & YES \\
+3 & 3 & 9  & NO  \\
+\vdots & \vdots & \vdots & \vdots \\
+5 & 3 & 15 & NO  \\
+5 & 4 & 20 & YES \\
+\bottomrule
+\end{tabular}
+\caption{Possible swaps depending on $m$ and $n$.}
+\label{tab:swap_table}
+\end{table}
+
+We did see something interesting. The answer is \texttt{NO} when the number of students is ODD. \textit{Why?} 
+
+Because one student will always be left out and will have nobody to swap with!
+
+\begin{quote}
+\textbf{Logic:} If the product $mn$ is odd, the answer is \texttt{NO}; otherwise, it's \texttt{YES}. 
+\end{quote}
+
+Here's one suggestion to remember. Computers hate to work with big numbers. It is inefficient for the internal hardware to store them properly and operate with them. So, \textit{can you rewrite the above logic without needing to calculate the product?} YES!
+
+\begin{quote}
+\textbf{Improved Logic:} If $m$ and $n$ both are odd, the answer is \texttt{NO}; otherwise, it's \texttt{YES}. 
+\end{quote}
+
+\begin{algobox}{Student Swap Problem: Python}
+\begin{verbatim}
+
+def student_swap(m: int, n: int) -> str:
+    if m % 2 == 1 and n % 2 == 1:
+        return "NO"
+    return "YES"
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Student Swap Problem: C++}
+\begin{verbatim}
+
+string student_swap(int m, int n) {
+    if (m % 2 == 1 && n % 2 == 1) {
+        return "NO";
+    }
+    return "YES";
+}
+\end{verbatim}
+\end{algobox}
+
+\end{solution}
+
+\vspace{5pt}
+
+\begin{example}
+   Imagine player A and B are playing a game with each other. The game involves a rectangular chocolate of size $m \times n$. 
+
+   \begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.25\textwidth]{./content/01_basic_ideas/sections/figs/choco.png}
+    \caption{$5 \times 7$ chocolate}
+    \label{fig:standard_chocolate}
+    \end{figure}
+
+    In each turn, the player can choose a piece of chocolate and break it in two parts, along any row or column that's possible. The assumption is that the smallest unit of chocolate, the $1 \times 1$ tile, is unbreakable. The player who is unable to break the chocolate any further loses the game. 
+
+    If A starts the game, given $\mathbf{m}$ and $\mathbf{n}$, tell if A will win. 
+\end{example}
+
+Consider a $2 \times 2$ chocolate. \textit{A} can break this chocolate horizontally or vertically. After \textit{A}'s move, we have 2 pieces of size $1 \times 2$. \textit{B} can pick any one of these two. There is only one break possible in this case. \textit{A} can pick another piece and break it. Now we have four $1 \times 1$ units. No more breaks are possible. \textit{A} wins. 
+
+\begin{solution} I don't know how to solve this problem. So, let's \textit{\textbf{find the pattern}}. 
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{cccc}
+\toprule
+$m$ & $n$ & Total breaks possible = $mn - 1$ & A wins? \\
+\midrule
+1 & 1 & 0  & NO  \\
+1 & 2 & 1  & YES \\
+2 & 1 & 1  & YES \\
+2 & 2 & 3  & YES \\
+1 & 3 & 2  & NO  \\
+3 & 1 & 2  & NO  \\
+3 & 2 & 5  & YES \\
+2 & 3 & 5  & YES \\
+3 & 3 & 8  & NO  \\
+\vdots & \vdots & \vdots & \vdots \\
+5 & 3 & 14 & NO  \\
+5 & 4 & 19 & YES \\
+\bottomrule
+\end{tabular}
+\caption{Possible game results depending on $m$ and $n$.}
+\label{tab:chocolate_break_table}
+\end{table}
+
+We again see something interesting. If the total number of breaks possible is ODD, \textit{A} wins. \textit{Why?} Because \textit{A} will be the one to make the last break in that case, and hence win. So if $mn - 1$ is odd, i.e., $mn$ is even, the answer is \texttt{YES}. 
+
+\begin{quote}
+\textbf{Logic:} If $m$ and $n$ both are odd, the answer is \texttt{NO}; otherwise, it's \texttt{YES}. 
+\end{quote}
+
+If A starts the game, given $\mathbf{m}$ and $\mathbf{n}$, tell if A will win.
+
+\begin{algobox}{Chocolate Break Problem: Python}
+\begin{verbatim}
+
+(exact same code as Student Swap Problem: Python)
+
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Chocolate Break Problem: C++}
+\begin{verbatim}
+
+(exact same code as Student Swap Problem: C++)
+
+\end{verbatim}
+\end{algobox}
+
+\end{solution}
+
+This is very unusual of what just happened, isn't it!? 
+
+I'm pretty sure you have started to guess what the \textit{eureka} moment could be, but just be patient for one more problem. The next problem is slightly non-trivial. 
+
+\begin{example}
+    Player A and B are again playing a game. This time it's a chessboard of size $m \times n$. 
+    
+    In each turn, the player cuts on some edge of the square on the board. Note that a square on the corner has just 2 possible edges that can be cut, the square on the edge has 3 possible edges, and the squares within have 4 edges. The condition is that the board should not split in two parts. If no cut is possible without splitting the board into two pieces, the player loses the game. 
+    
+    If A starts the game, given $\mathbf{m}$ and $\mathbf{n}$, tell if A will win.
+\end{example}
+
+Consider the following $2 \times 4$ chessboard. Maximum 3 edges can  be cut without splitting the board into two pieces. If you try to cut any more edges, some part of the board will fall off. 
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.30\textwidth]{./content/01_basic_ideas/sections/figs/CUTBOARD.png}
+\caption{$2 \times 4$ chessboard with 3 cuts}
+\label{fig:cut_the_board}
+\end{figure}
+
+Since total number of possible cuts here is 3 \textit{(odd)}, the last cut will be made by \textit{A}. So, \textit{A} wins here. 
+
+\begin{solution}
+    Just like usual, we can \textit{\textbf{find the pattern}}. Or this time, you can make the guess that \textit{we need to find what's the maximum number of cuts that are possible on the chessboard. If it's odd, A wins; otherwise A loses.} I'm sure you can work out the pattern, so I'll try to do the latter method. 
+
+    First, ignore the cut scheme you saw in the above $2 \times 4$ example. We will devise a simpler cut scheme. 
+    
+    Now notice for a $2 \times 2$ chessboard, only 1 edge cut is possible out of available 4. Any extra cut splits the board. 
+    
+    If there are $n$ columns, there are $n-1$ possible edge lines on which cut can be made \textit{(between two consecutive columns, there is 1 edge line)}.  On each edge line, there are $m$ rows. The maximum we can cut is $m-1$ edges. So the maximum possible cuts on the board $= (m - 1)(n - 1)$. For \textit{A} to win, this number should be odd $\implies$ both $m-1$ and $n-1$ should be odd $\implies$ both $m$ and $n$ should be even. 
+
+
+    \begin{quote}
+    \textbf{Logic:} If either of $m$ or $n$ is odd, the answer is \texttt{NO}; otherwise, it's \texttt{YES}. 
+    \end{quote}
+    
+\begin{algobox}{Chessboard Cutting Problem: Python}
+\begin{verbatim}
+
+def student_swap(m: int, n: int) -> str:
+    if m % 2 == 1 or n % 2 == 1:
+        return "NO"
+    return "YES"
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Chessboard Cutting Problem: C++}
+\begin{verbatim}
+
+string student_swap(int m, int n) {
+    if (m % 2 == 1 || n % 2 == 1) {
+        return "NO";
+    }
+    return "YES";
+}
+\end{verbatim}
+\end{algobox}
+
+\end{solution}
+
+If you compare the logic with the previous two problems, you will see there is a slight change: instead of AND, now it's an OR. Otherwise, the code structure and everything else is the same. 
+
+If I were to strip away the story from each question, \textit{what's the simplest question I can ask whose code would be similar to the code of above three examples?} We will call this simplest question as \textbf{\textit{template problem}} or \textbf{\textit{parent problem}}.  
+
+\begin{quote}
+    \textbf{Parent Problem \#1}: Given two numbers $m$ and $n$, return \texttt{NO} if none of them is even \textit{(OR one of them is even)}.
+\end{quote}
+
+The logic/code generated by the story problems need not match the logic/code generated by the parent problem. They just have to be similar, should have the same root idea. They can vary a bit from the parent problem, and hence they are called the \textbf{\textit{variant problems}}. 
+
+\begin{quote}
+    Above three example problems are \textbf{variants} of the \textbf{\textit{parent problem \#1}}.
+\end{quote}
+
+% A ton of natural questions arises now.  
+
+% \begin{itemize}
+%     \item To be good at problem-solving, should we solve more parent problems or variants?
+%     \item And how will we know the problem that we are solving is a parent or a variant?
+%     \item Where can we find more of these parent-variant groups?
+%     \item Can we classify all problems as parents and their variants?
+% \end{itemize}
+
+% Let me try to answer them one by one.
+
+To be good at problem-solving, you need to cover both: parents and variants. Both have their own pros and cons. 
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{p{3cm} p{6cm} p{6cm}}
+\toprule
+ & \textbf{Pros} & \textbf{Cons} \\
+\midrule
+\textbf{Parent Problems} 
+& Speeds up learning by condensing techniques. Instead of remembering 3 solutions independently, you just remember 1 parent problem. Easy to recall, faster to revise. 
+& Too abstract and boring. Covering only parent problems gives you many patterns but little idea of how to apply them in real-world problems. \\
+\midrule
+\textbf{Variant Problems} 
+& More relatable and fun, like riddles or puzzles. They test if you can apply techniques to real-world-like problems. 
+& Too many in number (theoretically infinite). Treating each as independent makes it impossible to be a generic solver.  \\
+\bottomrule
+\end{tabular}
+\caption{Pros and Cons of Parent vs. Variant Problems}
+\end{table}Avoid too many bullet points. Prefer to write things in paragraphs in a natural conversational tone. Refer the following content for flow and what ideas to convey and how. 
+
+
+Now, we have some good news and bad news. Let's start with the bad news first.
+
+The bad news is that there is unfortunately no other way to easily find the parent-variant groups. The only possible way is to keep looking for more and more parent problems and while solving real-world type problems, see if the solution relates to any of the previously seen parent problems. In this process, you might encounter parent problems whose variants generally do not exist. We will call such problems as \textbf{ad-hoc problems}. The word \textit{ad-hoc} means \textit{this-only}. So, the logic used to solve that problem is exclusive to that problem. 
+
+The good news is that I'll try to give you all the parent-variant groups that I've found over the years, so you can spend the rest of your time looking for other parent-variant groups and see if you can find any. And regarding the \textit{ad-hoc problems}, if there are no variants available to this kind of questions, they will appear in the same way even in the interviews and tests! We will use some \textit{mnemonic} or memorization trick, so that we remember how to solve that problem when it appears in any kind of test. 
+

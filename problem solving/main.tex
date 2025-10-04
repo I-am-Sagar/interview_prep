@@ -1,0 +1,29 @@
+\documentclass[11pt]{book}
+
+\input{preamble}
+
+\begin{document}
+
+\maketitlepage
+% \include{parts/verso}
+% \afterpage{\blankpage}
+\afterpage{\blankpage}
+
+\frontmatter
+
+\tableofcontents
+% \afterpage{\blankpage}
+
+\include{parts/introduction}
+
+\mainmatter
+
+\include{content/01_basic_ideas/chapter.tex}
+
+
+\backmatter
+
+\bibliographystyle{plain}
+\bibliography{bibliography/references.bib}
+
+\end{document}

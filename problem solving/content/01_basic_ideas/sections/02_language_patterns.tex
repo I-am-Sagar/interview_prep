@@ -1,0 +1,710 @@
+\section{Language Patterns}
+
+Other than curating problems as parent-variant groups, \textit{what else one must do to ease the journey of problem-solving?} I believe it's mastering the \textbf{language patterns}. 
+
+Programming languages are powerful, surely more than we know. Imagine you are given a list of numbers, and you need to rearrange them in a particular order as an intermediate step. If you know you can tweak the inbuilt functions of the language to get the desired ordering, you need not think sophisticated custom logic for that step. Even while thinking, you can abstract ordering as single operation, giving you enough mental space to think about the hard part of the problem. 
+
+\textbf{Note:} 50-60\% of your intermediate steps can be serviced by some tweaks to the in-built features of the programming language. For every chance missed deriving the maximum utility of the language, you will have to write that logic yourself! 
+
+\subsection{Input \& Output Patterns}
+
+The first step in solving any programming problem is handling input correctly. Where do we store this input? In variables, of course! Since we're using both C++ and Python in this book, it's important to understand their different approaches to variable types.
+
+C++ is a strongly typed language, meaning we must declare the data type for every variable (whether it's a number, string, or something else). Python, on the other hand, is dynamically typed, allowing you to store any type of data in any variable without complaints. This freedom comes at a cost of speed and efficiency since Python must internally determine the input type and create appropriate containers. C++, knowing the expected data type upfront, has a more efficient underlying instruction set.
+
+However, this shouldn't discourage you from using Python. When working under time constraints (like solving three problems in 60 minutes), the ability to write code quickly often matters more. Features like swapping variables with \texttt{ a, b = b, a } or checking palindromes with \texttt{ a == a[::-1] } can save valuable minutes. Python isn't slow; it's just slower than C++ for certain operations.
+
+C++ has several fundamental data types with specific ranges.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Data Type} & \textbf{Size} & \textbf{Range} \\
+\hline
+\texttt{int} & 4 bytes & $\pm(2^{31}-1)$ $\equiv$ $\pm 2.1 \times 10^{9}$ \\
+\texttt{long int} & 4-8 bytes & Platform dependent \\
+\texttt{long long int} & 8 bytes & $\pm(2^{63}-1)$ $\equiv$ $\pm 9.2 \times 10^{18}$ \\
+\texttt{unsigned long long int} & 8 bytes & $0$ to $2^{64}-1$ $\equiv$ $1.8 \times 10^{19}$ \\
+\texttt{float} & 4 bytes & $\pm 3.4 \times 10^{38}$ (7 decimal digits) \\
+\texttt{double} & 8 bytes & $\pm 1.7 \times 10^{308}$ (15 decimal digits) \\
+\texttt{long double} & 12-16 bytes & Platform dependent (19+ decimal digits) \\
+\texttt{char} & 1 byte & $\pm(2^{7}-1)$ $\equiv$ $\pm 1.3 \times 10^{2}$ \\
+\hline
+\end{tabular}
+\caption{Common C++ Data Types with their Sizes and Ranges}
+\end{table}
+
+For input in C++, we use \texttt{cin}, and for output, \texttt{cout}. Python uses \texttt{input()} and \texttt{print()} functions. The \texttt{input()} function in Python always returns the entire line as a string. To break this string into separate values, we use the \texttt{split()} function, which by default splits on whitespace and gives us a list of substrings. 
+
+A \textit{whitespace} refers to any character that represents an empty space rather than a visible symbol. Whitespace characters include the regular space (\texttt{` '}), the tab (\texttt{`\textbackslash t'}), and the newline (\texttt{`\textbackslash n'}). These characters are treated as separators between different pieces of input by \texttt{cin} and \texttt{input()}.
+
+Since everything read from input is still a string, we need to explicitly convert values into numbers. The \texttt{int()} function converts a string into an integer, while the \texttt{float()} function converts it into a floating-point number. This ensures we can perform arithmetic operations correctly on these values.
+
+\begin{algobox}{Basic IO: C++}
+\begin{verbatim}
+#include <iostream>
+using namespace std;
+
+// Example input: "Alice 25 165.5"
+int main() {
+    string name; int age; double height;
+    cin >> name >> age >> height; 
+    cout << name << " " << age << " " << height << endl;
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Basic IO: Python}
+\begin{verbatim}
+name, age_str, height_str = input().split()
+age = int(age_str)
+height = float(height_str)
+print(name, age, height)
+\end{verbatim}
+\end{algobox}
+
+When working with character input in C++, there's an important nuance. 
+
+\begin{algobox}{Character Input Nuance: C++}
+\begin{verbatim}
+char c;
+cin >> c;  // Skips whitespace, reads first non-whitespace char
+
+char c2;
+cin.get(c2);  // Reads exactly one character, including whitespace
+\end{verbatim}
+\end{algobox}
+
+It's rare that we work with just a few integers or strings. We often need collections like arrays in C++ and lists in Python. However, when creating arrays in C++, we need to know the size beforehand, which we often don't. We can create dynamic arrays using the \texttt{new} keyword, but the \texttt{vector<datatype>} template class is more convenient as it's less verbose and provides decent built-in functionality.
+
+\begin{algobox}{Dynamic Array Input: C++}
+\begin{verbatim}
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Example input: "5\n1 2 3 4 5"
+int main() {
+    int n;  cin >> n;  // First number is the size
+    
+    vector<int> arr(n);
+    for (int i = 0; i < n; i++) 
+        cin >> arr[i];
+
+    for (int i = 0; i < n; i++) 
+        cout << arr[i] << " ";  
+    cout << endl;
+
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{List Input: Python}
+\begin{verbatim}
+n = int(input())  # First number is the size
+arr = list(map(int, input().split()))
+
+print(*arr)
+\end{verbatim}
+\end{algobox}
+
+Here, the symbol \texttt{*} is the unpacking operator in Python, which expands the list \texttt{arr} so that each element is passed separately to \texttt{print()}, resulting in space-separated output instead of printing the entire list with brackets and commas.
+
+Strings are arrays of characters. In C++, input handling for strings is tricky because of the \textit{buffer}. When input is given, characters first go into ann intermediate memory region called \textit{buffer}, from which the program reads. The operator \texttt{cin >>} extracts input until it encounters a whitespace (space, tab, or newline), while \texttt{getline()} reads the entire line including spaces, stopping only at a newline.
+
+The issue occurs when both are used together. For instance, \texttt{cin >> n} reads a number but leaves the trailing newline \texttt{'\textbackslash n'} in the buffer. A subsequent \texttt{getline()} then immediately reads this leftover newline, returning an empty string instead of waiting for input.
+
+To fix this, the function \texttt{cin.ignore()} is used, which discards the unwanted characters from the buffer (commonly just the leftover newline). After clearing the buffer, \texttt{getline()} works correctly and reads the intended input.
+
+\begin{algobox}{String Input: C++}
+\begin{verbatim}
+#include <string>
+#include <iostream>
+using namespace std;
+
+int main() {
+    string s1;
+    cin >> s1;          // Reads until whitespace (no spaces)
+    
+    string s2;
+    getline(cin, s2);   // Reads entire line including spaces
+    
+    // DANGER ZONE: Mixing >> and getline
+    int n;
+    string name;
+    cin >> n;           // Reads number, leaves newline in buffer
+    getline(cin, name); // Reads empty string! (captures leftover newline)
+    
+    // SOLUTION: Clear the buffer
+    cin >> n;
+    cin.ignore();       // Ignore the leftover newline
+    getline(cin, name); // Now works correctly
+    
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{String Input: Python}
+\begin{verbatim}
+# No mixing issues in Python - each input() reads a complete line
+n = int(input())
+name = input()  # Works correctly
+\end{verbatim}
+\end{algobox}
+
+Sometimes input comes in specific formats rather than simple space-separated values. Common examples include comma-separated values like \texttt{John,25,89.5}, dates like \texttt{05-08-1999}, or coordinates like \texttt{(2,3)}. In such cases, we need to parse the input carefully to extract individual fields.  
+
+In C++, one approach is to read each value along with the separators explicitly using \texttt{cin}. This works if the format is strictly followed. A more robust approach uses \texttt{getline()} to read the entire line into a string, and then a \texttt{stringstream} to treat this string as an input stream. The \texttt{stringstream} allows us to extract each field in a stream-like manner, either using the extraction operator \texttt{>>} or by calling \texttt{getline()} with a specific delimiter (such as a comma). This way, we can easily split the line into separate values without manually searching for delimiters. 
+
+Numeric strings extracted from the \texttt{stringstream} can then be converted to integers or floating-point numbers using \texttt{stoi()} and \texttt{stod()}, making the parsing both safe and convenient.
+
+\begin{algobox}{Formatted Input: C++}
+\begin{verbatim}
+#include <iostream>
+#include <string>
+#include <sstream>
+using namespace std;
+
+// Example input: "John,25,89.5"
+int main() {
+    // METHOD 1
+    string name; int age; double score; char comma;
+    cin >> name >> comma >> age >> comma >> score;
+    cout << name << "," << age << "," << score << endl;
+
+    // METHOD 2
+    string data;
+    getline(cin, data);
+
+    stringstream ss(data);
+    string name, age_str, score_str;
+    
+    getline(ss, name, `,');
+    getline(ss, age_str, `,');
+    getline(ss, score_str, `,');
+    
+    int age = stoi(age_str);
+    double score = stod(score_str);
+    
+    cout << name << "," << age << "," << score << endl;
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Formatted Input: Python}
+\begin{verbatim}
+data = input().split(`,')
+name = data[0]
+age = int(data[1])
+score = float(data[2])
+
+print(f"{name},{age},{score}")
+\end{verbatim}
+\end{algobox}
+
+Usually, you know how many inputs you'll take in a dynamic array/list. But when you don't, you might need to read until the end-of-file (EOF). There's a difference between reading input from a file and providing it via keyboard. When using keyboard input, press Ctrl+D on Linux/Mac or Ctrl+Z on Windows to denote EOF. When reading from files, EOF is automatically detected when the file ends.
+
+In case of Python, the usual \texttt{input()} works just fine!
+
+\begin{algobox}{Reading Until EOF: C++}
+\begin{verbatim}
+#include <iostream>
+#include <vector>
+#include <sstream>
+using namespace std;
+
+// Example input: "8 22 98 5 14 32 69 ..."
+int main() {
+    // METHOD 1
+    vector<int> numbers; int x;
+    while (cin >> x) 
+        numbers.push_back(x);
+    for (int num : numbers) cout << num << " ";
+    
+    // METHOD 2
+    string line; getline(cin, line);
+    stringstream ss(line);
+    vector<int> nums; int temp;
+    while (ss >> temp)
+        nums.push_back(temp);
+    
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Reading Until EOF: Python}
+\begin{verbatim}
+data = input().split()
+numbers = list(map(int, data))
+\end{verbatim}
+\end{algobox}
+
+In CP, reading and writing large amounts of data using the standard \texttt{cin}/\texttt{cout} in C++ or \texttt{input()}/\texttt{print()} in Python can be a bottleneck. Fast I/O techniques help overcome this by minimizing overhead.  
+
+In C++, disabling synchronization with C-style I/O using \texttt{ios\_base::sync\_with\_stdio(false)} and untying \texttt{cin} from \texttt{cout} with \texttt{cin.tie(NULL)} allows much faster input reading. Similarly, in Python, replacing \texttt{input()} with \texttt{sys.stdin.readline()} speeds up reading lines. 
+
+\begin{algobox}{Fast I/O: C++}
+\begin{verbatim}
+#include <iostream>
+#include <ios>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false); // Disable synchronization with C stdio
+    cin.tie(NULL);                    // Untie cin from cout for faster input
+    
+    // cin will perform faster hereon
+    
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Fast I/O: Python}
+\begin{verbatim}
+import sys
+
+input = sys.stdin.readline             # For faster input
+
+n = int(input().strip())               # Read integer
+arr = list(map(int, input().split()))  # Read list of integers
+s = input().strip()                    # Read string without newline
+\end{verbatim}
+\end{algobox}
+
+Some programmers use manual parsing for very large inputs, though this is often overkill because I personally doubt if that makes any real difference. But you'll surely find this in many CP templates. 
+
+\begin{algobox}{Manual way to read an integer: C++}
+\begin{verbatim}
+int fast_read_int() {
+    int x = 0;  char c;
+    while (cin.get(c) && (c == ` ' || c == `\n' || c == `\t'));
+    while (c >= `0' && c <= `9') {
+        x = x * 10 + (c - `0');  cin.get(c);
+    }
+    return x;
+}
+\end{verbatim}
+\end{algobox}
+
+
+When outputting floating-point numbers, controlling precision is important to avoid excessive digits and maintain clarity.
+
+In C++, this can be done using \texttt{fixed} with \texttt{setprecision(n)}, which formats the number to exactly \texttt{n} decimal places. In Python, formatted string literals (\texttt{f-strings}) with \texttt{:.nf} or the \texttt{format()} method achieve the same effect.  
+
+The \texttt{round()} function in Python and C++ also allows rounding a number to a given number of decimal places, but it returns a numeric value rather than controlling the output format. This means \texttt{round()} affects calculations, while \texttt{setprecision()} and \texttt{:.nf} primarily affect how the number is displayed.
+
+
+\begin{algobox}{Controlling Output Precision: C++}
+\begin{verbatim}
+#include <iostream>
+#include <iomanip>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double pi = 3.14159265359;
+
+    // Method 1: Using setprecision
+    cout << fixed << setprecision(2);
+    cout << "Pi: " << pi << endl;  // Output: Pi: 3.14
+
+    // Method 2: Using round() -> Returns integer, unlike Python's round()
+    double rounded_pi = round(pi * 100) / 100;
+    cout << "Pi: " << rounded_pi << endl; // Output: Pi: 3.14
+
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Controlling Output Precision: Python}
+\begin{verbatim}
+pi = 3.14159265359
+
+# Method 1: Using f-string
+print(f"Pi: {pi:.2f}")  # Output: Pi: 3.14
+
+# Method 2: Using format()
+print("Pi: {:.2f}".format(pi))  # Output: Pi: 3.14
+
+# Method 3: Using round()
+rounded_pi = round(pi, 2)
+print(rounded_pi)  # Output: 3.14
+\end{verbatim}
+\end{algobox}
+
+
+\subsection{Ordering Pattern}
+
+When you are working with a list of numbers or strings or some structure, and you want the elements to be arranged in a particular order, you most likely will use some pattern from this section. The most common type of ordering is \textit{sorting}. For a numeric array $a$, if $a_i \leq a_{i+1} \text{ } \forall i$, the sorting is ascending; and if  $a_i \geq a_{i+1} \text{ } \forall i$, the sorting is descending. \textit{But how do you define the idea of ascending or descending in terms of strings?} The obvious answer would be, if string $a_i$ appears before $a_{i+1}$ in a lexicon \textit{(dictionary)}, $a_i < a_{i+1}$. This is also called as \textbf{\textit{lexicographic sorting}}.
+
+However, I want you to think of \textit{ordering} as generic sorting, where the elements are ordered based on a certain property. Imagine ordering strings not lexicographically but based on their lengths, or sorting points $(x_i, y_i)$ based on their distance from origin. 
+
+During this kind of ordering, you will encounter \textit{ties}: \textit{what to do when two strings are of same length?} There are multiple ways we can break ties. For example, you may then want the strings with the same length to be arranged lexicographically; or by the number of vowels it contains; or they should follow the same sequence in which they appeared in the input. The last criterion is highly studied in sorting algorithms and is called \textit{\textbf{stability}}. The sorting logic is called \textbf{stable} if after ordering, the ties are broken by placing the tied elements in the same order in which they appeared in the input. 
+ 
+\textit{When do I need ordering? What should I look for?} Surely, you can guess that there is no definitive answer to this question. But I can try giving you some rough-and-ready idea. 
+
+Often problems ask for extremes like smallest, largest, closest, farthest, etc. The first usual thought that goes is \textit{can I figure out the answer by picking items in increasing or decreasing order?} There are other techniques that handle these kinds of optimization problems where you look for extremes, most famous being \textit{\textbf{dynamic programming (DP)} (which we will see in future)}. But nobody thinks, or should think, DP straightaway initially. 
+
+The second group of problems wants you to order elements based on a particular property, like sorting strings based on the length. You will understand what I mean here after we solve a couple of problems of this kind. 
+
+The final kind is where sorting is used as an intermediate step, like before \textit{binary search}. We'll see this in the next subsection. 
+
+\begin{quote}
+    \textbf{Parent Problem \#2:} Given a list of $n$ integers \textit{(or strings)}, sort them in ascending \textit{(or descending)} order. 
+\end{quote}
+
+While you may not appreciate the complexity of this problem just yet, I can tell you that more than 50 years of computer science research has gone into finding the efficient sorting algorithms! We will study sorting algorithms in the next chapter in detail, however more than 90\% of times you'll not need to write a sorting algorithm from scratch. We'll use the one the language provides us. 
+
+In C++, sorting is usually done with the \texttt{sort} function from the \texttt{algorithm} library. The function takes three arguments. 
+\[
+\texttt{sort(start\_iterator, end\_iterator, comparator);}
+\]
+
+An \texttt{iterator} refers to the address \textit{(think generic pointers for people who know C++)}. A \texttt{comparator} is a function that decides how two elements should be compared. \textit{Why do we need it?} Suppose you have list of class objects in C++ and you want to sort them, \textit{how would C++ know how to treat which object element as smaller and which one as bigger?} In that case, you explicitly tell what makes an element rank higher in the ordering. By default, if no comparator is given, \texttt{sort()} arranges elements in ascending order using the operator \texttt{<}. If we want descending order, we can provide a comparator that uses \texttt{>} instead of \texttt{<}. C++ provides \text{ }\texttt{greater<datatype>()} in its STL library. So, \texttt{greater<int>()} is a small function object \textit{(also called a functor)} that returns \texttt{true} if the first integer is greater than the second. We will write custom comparators for the next parent problem. 
+
+\begin{algobox}{Sorting: C++}
+\begin{verbatim}
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    vector<int> arr = {5, 3, 9, 1, 7};
+    vector<string> names = {"sagar", "amit", "neha", "rohit"};
+
+    sort(arr.begin(), arr.end());      
+    for (int x : arr) cout << x << " "; cout << endl; // Output: 1 3 5 7 9
+    
+    sort(arr.begin(), arr.end(), greater<int>());
+    for (int x : arr) cout << x << " "; cout << endl; // Output: 9 7 5 3 1
+
+    sort(names.begin(), names.end());
+    for (auto &s : names) cout << s << " "; cout << endl;
+    // Output: amit neha rohit sagar
+
+    sort(names.begin(), names.end(), greater<string>());
+    for (auto &s : names) cout << s << " "; cout << endl;
+    // Output : sagar rohit neha amit
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Sorting: Python}
+\begin{verbatim}
+arr = [5, 3, 9, 1, 7]
+names = ["sagar", "amit", "neha", "rohit"]
+
+arr.sort()               # arr is now [1, 3, 5, 7, 9]
+arr.sort(reverse=True)   # arr is now [9, 7, 5, 3, 1]
+names.sort()             # names is now [`amit', `neha', `rohit', `sagar']
+names.sort(reverse=True) # names is now [`sagar', `rohit', `neha', `amit']
+\end{verbatim}
+\end{algobox}
+
+\begin{example}
+    Given $n$ integers, find the $k^{th}$ smallest element.
+\end{example}
+
+\begin{solution}
+
+\begin{quote}
+    \textbf{Logic:} Sort the array. Return element on $k-1$ position (because 0-indexing).
+\end{quote}
+
+\begin{algobox}{K'th Smallest Element: C++}
+\begin{verbatim}
+int main() {
+    vector<int> arr = {7, 2, 5, 1, 9}; int k = 3;
+    
+    sort(arr.begin(), arr.end());
+    cout << arr[k-1] << endl;  
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{K'th Smallest Element: Python}
+\begin{verbatim}
+arr = [7, 2, 5, 1, 9]
+k = 3
+arr.sort()
+print(arr[k-1])
+\end{verbatim}
+\end{algobox}
+    
+\end{solution}
+
+
+\begin{example}
+    Given $n$ integers, find pairs with the smallest difference.
+\end{example}
+
+
+\begin{solution}
+
+\begin{quote}
+    \textbf{Logic:} If we sort the array, the smallest difference must occur between two consecutive elements. 
+\end{quote}
+
+\begin{algobox}{Smallest Difference Pairs: C++}
+\begin{verbatim}
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<pair<int,int>> smallest_diff_pairs(vector<int>& arr) {
+    sort(arr.begin(), arr.end());
+
+    int min_diff = INT_MAX; vector<pair<int,int>> pairs;    
+    for (int i = 1; i < arr.size(); i++) {
+        int diff = arr[i] - arr[i-1];
+        if (diff < min_diff) {
+            min_diff = diff; pairs.clear();
+            pairs.push_back({arr[i-1], arr[i]});
+        } else if (diff == min_diff) 
+            pairs.push_back({arr[i-1], arr[i]});
+    }
+    return pairs;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{}
+\begin{verbatim}
+int main() {
+    vector<int> arr = {4, 2, 9, 12, 7};
+    vector<pair<int,int>> res = smallest_diff_pairs(arr);
+    for (auto &p : res) cout << "(" << p.first << "," << p.second << ") ";
+    // Output: (2,4) (7,9)
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Smallest Difference Pairs: Python}
+\begin{verbatim}
+def smallest_diff_pairs(arr):
+    arr.sort()
+    min_diff = float("inf")
+    pairs = []
+    for i in range(1, len(arr)):
+        diff = arr[i] - arr[i-1]
+        if diff < min_diff:
+            min_diff = diff
+            pairs = [(arr[i-1], arr[i])]
+        elif diff == min_diff:
+            pairs.append((arr[i-1], arr[i]))
+    return pairs
+
+print(smallest_diff_pairs([4, 2, 9, 12, 7]))   # [(2, 4), (7, 9)]
+\end{verbatim}
+\end{algobox}
+    
+\end{solution}
+
+As we already know that sorting goes beyond just arranging numbers or strings in ascending or descending order. The same sorting template can be modified with a different comparator to solve very different looking problems. In C++, we can define comparator functions separately as normal boolean functions \textit{(or even as function objects)} and then pass them to \texttt{sort}. 
+
+A common confusion when writing comparator functions is, \textit{\textbf{when should I return \texttt{true} and when \texttt{false}?}} The simple rule is your comparator should return \texttt{true} if the first argument should appear \textit{before} the second argument in the final sorted order. 
+
+\begin{quote}
+    \textbf{Parent Problem \#3:} Given a list of $n$ strings, sort them in ascending order of their lengths. If there is a tie, the elements should appear in the same order as they appeared in input. In other words, the ordering should be \textit{stable}. 
+\end{quote}
+
+The problem is simple and straightforward. However, \texttt{sort()} in C++ is not stable. To force stability manually, we attach the original index of each word as a tiebreaker. If two words have the same length, we compare their indices. The word that appeared earlier in the input also appears earlier in the output.
+
+With Python, we have a pro and a con. The pro is that python sorting function is stable by default. The con is that the \texttt{key } argument in \texttt{sort} or \texttt{sorted} that takes the comparator equivalent of C++, has two behaviours which is tricky to understand at first. 
+
+The first behaviour happens when you pass a mapping for each element. For example, rather than comparing two lengths of strings yourselves and telling which one to place first \textit{(like in C++)}, you map each string to some other integer \textit{, say length,} or something else. Now since Python internally knows how to sort integers \textit{(or strings)}, it will sort based on the mapped integer values that you've provided to it. Usually, we will use this behaviour by mapping each element to some integer or some string. 
+
+But sometimes this mapping is not possible, we actually want a comparator. For instance, you want to decide if $a$ should be kept first or $b$, based on the value of some function $f(a, b)$. Here, to decide the relative ordering, you need both. So mapping each element independently to some integer or string is not the solution. 
+
+In this case, we make a function that takes two elements $a$ and $b$ \textit{(like C++)} that produces three values -1, 0, 1, \textit{(unlike C++'s boolean function)}. -1 means $a$ should be placed before $b$, 1 means $b$ should be placed before $a$. \textit{So, what is 0 for?} This is what makes the sorting algorithm stable. 0 tells python's \texttt{sort} to place elements in order relative to input because they are equal otherwise. Finally, this function must be wrapped in \texttt{cmp\_to\_key()} from \texttt{functools} before passing to \texttt{key} argument. 
+
+\begin{algobox}{Stable Sort Strings By Length: C++}
+\begin{verbatim}
+#include <bits/stdc++.h>
+using namespace std;
+
+bool compare_strings(auto &a, auto &b) {
+    if (a.first.size() == b.first.size()) 
+        return a.second < b.second;          // stability trick
+    return a.first.size() < b.first.size();
+}
+
+int main() {
+    vector<string> words = {"apple", "dog", "pear", "bat", "grape"};
+
+    vector<pair<string,int>> arr;
+    for (int i = 0; i < words.size(); i++) arr.push_back({words[i], i});
+    
+    sort(arr.begin(), arr.end(), compare_strings);
+    for (auto &p : arr) cout << p.first << " "; cout << endl;
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Stable Sort Strings By Length: Python}
+\begin{verbatim}
+words = ["apple", "dog", "pear", "bat", "grape"]
+
+sorted_words = sorted(words, key=lambda x: len(x))
+print(" ".join(sorted_words))
+\end{verbatim}
+\end{algobox}
+\vspace{5pt}
+
+\begin{example}
+   Given $n$ strings, order the elements such that rhyming words \textit{(words ending with similar suffixes)} are adjacent. 
+\end{example}
+
+\begin{solution}
+If you think, \textit{how do we decide if two words rhyme?} We look at the ending letters. Also, with the word \textit{nation}, which word rhymes better: \textit{donation} or \textit{inflection}? Donation. \textit{Why?} Because it is a 6-letter rhyme, and \textit{inflection} is a 4-letter rhyme. So we should keep all 6-letter rhymes together, then 5-letter, then 4-letter, and so on. I hope you are starting to see that we are not looking the ending parts of the strings, but we are looking strings in reverse! When we compare the words by reversing each word, their endings become the beginnings, allowing a standard sort to naturally group rhyming words together. 
+
+\begin{quote}
+    \textbf{Logic:} We sort the strings by comparing the reverse of the strings. 
+\end{quote}
+
+
+\begin{algobox}{Rhyming Words Sort: Python}
+\begin{verbatim}
+words = ["sing", "cat", "ring", "bat", "bring"]
+words.sort(key=lambda x: x[::-1])  
+print(words)
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Rhyming Words Sort: C++}
+\begin{verbatim}
+#include <bits/stdc++.h>
+using namespace std;
+
+// Function to reverse a string
+string reverse_str(const string &s) {
+    string rev = s;
+    reverse(rev.begin(), rev.end());
+    return rev;
+}
+
+bool rhyming_compare(const string &a, const string &b) {
+    return reverse_str(a) < reverse_str(b);
+}
+
+int main() {
+    vector<string> words = {"sing", "cat", "ring", "bat", "bring"};
+    
+    sort(words.begin(), words.end(), rhyming_compare);
+    for (const auto &w : words) cout << w << " "; cout << endl;  
+    // Example Output: cat bat sing ring bring
+
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\end{solution}
+
+
+\begin{example}
+   Given a list of $n$ integers, arrange them such that they form the largest possible number when concatenated. 
+   For example, numbers in [6, 98, 7, 9] can be arranged as [9, 98, 7, 6] to form the largest number 99876. 
+\end{example}
+
+\begin{solution}
+To form the largest number, you naturally want to start with the numbers that begin with bigger digits. But how do you break ties if they begin with same digit, say 9 and 98? The genius here is, we don't compare $a$ and $b$. We should compare $a + b$ and $b + a$, where $+$ is concatenation operation. $9 + 98 \text{ }$ yields $998$ which is bigger than $98 + 9 = 989$. 
+
+\begin{quote}
+    \textbf{Logic:} We sort the integers in descending lexicographic order. For any two numbers $a$ and $b$, place $a$ before $b$ if $a+b > b+a$ when treated as strings. Essentially, this is a kind of \textit{descending lexicographic order} adapted for numbers!
+\end{quote}
+
+\begin{algobox}{Largest Number Concatenation: C++}
+\begin{verbatim}
+#include <bits/stdc++.h>
+using namespace std;
+
+bool compare(int a, int b) {
+    string sa = to_string(a); string sb = to_string(b);
+    return sa + sb > sb + sa;
+}
+
+int main() {
+    vector<int> nums = {6, 98, 7, 9};
+    sort(nums.begin(), nums.end(), compare);
+    for (int x : nums) cout << x; cout << endl;  // Output: 99876
+    return 0;
+}
+\end{verbatim}
+\end{algobox}
+
+\begin{algobox}{Largest Number Concatenation: Python}
+\begin{verbatim}
+from functools import cmp_to_key
+
+nums = [9, 98, 7, 6]
+
+def compare(a, b):
+    sa, sb = str(a), str(b)
+    if sa + sb > sb + sa: return -1  # a should come first
+    elif sa + sb < sb + sa: return 1   # b should come first
+    else: return 0
+
+nums.sort(key=cmp_to_key(compare))
+print("".join(map(str, nums)))  # Output: 99876
+\end{verbatim}
+\end{algobox}
+
+\end{solution}
+
+
+\begin{table}[h!]
+\centering
+\caption*{\textbf{Exercise Problem Set 1:} Sorting / Ordering Practice Problems}
+\begin{tabular}{lll}
+\toprule
+\textbf{Problem} & \textbf{Name} & \textbf{Additional Comments} \\
+\midrule
+% LEETCODE 56 & Merge Intervals & Two pointer method! \\
+
+LEETCODE 179  &  Largest Number &  Amazing Edge Case!\\
+
+% LEETCODE 215 &   Kth Largest Element in an Array &  Partition method!\\
+
+% LEETCODE 378  & Kth Smallest Element in a Sorted Matrix &  Binary Search \\
+
+LEETCODE 561  &  Array Partition I &   \\
+
+LEETCODE 973 &  K Closest Points To Origin &  \\
+
+LEETCODE 1200 &  Minimum Absolute Difference &  \\
+\bottomrule
+\end{tabular}
+\label{tab:sorting_problems}
+\end{table}
+
+
+
+
+\subsection{Searching Pattern}
+
+
+\subsection{Arrangement Pattern}
+
+
+
+\subsection{Uniqueness Pattern}
+
+
+\subsection{Counting Pattern}
+
+\subsection{Transformation Pattern}
+
+
+\subsection{Text Pattern}
+
